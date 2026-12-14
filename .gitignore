@@ -1,0 +1,11 @@
+# Datos de ejecución: base de datos y grabaciones de clases
+radio-aula-data/
+
+# Certificados y claves privadas
+certs/
+*.pem
+*.key
+
+# Ejecutables compilados
+radio-aula
+radio-aula.exe

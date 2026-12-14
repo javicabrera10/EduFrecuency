@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Radio Aula MVP</title>
+    <style>
+      body {
+        font: 16px system-ui;
+        background: #101114;
+        color: #eee;
+        margin: 0;
+      }
+      main {
+        max-width: 720px;
+        margin: auto;
+        padding: 24px;
+      }
+      section {
+        background: #1b1d20;
+        border: 1px solid #34383d;
+        border-radius: 16px;
+        padding: 20px;
+        margin: 16px 0;
+      }
+      h1 {
+        color: #00ef85;
+      }
+      label {
+        display: block;
+        margin: 12px 0 4px;
+      }
+      input,
+      button {
+        font: inherit;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #555;
+      }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      button {
+        background: #00ef85;
+        color: #101114;
+        font-weight: bold;
+        cursor: pointer;
+        margin: 6px 4px 6px 0;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      a {
+        color: #52ffae;
+      }
+      small {
+        color: #bbb;
+      }
+      li {
+        margin: 10px 0;
+      }
+      .status {
+        padding: 12px;
+        background: #30343a;
+        border-radius: 8px;
+        overflow-wrap: anywhere;
+      }
+      .hidden {
+        display: none;
+      }
+      code {
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Radio Aula</h1>
+      <p>Audio de clase en vivo</p>
+      <section id="login">
+        <h2>Ingresar</h2>
+        <label for="user">Usuario</label
+        ><input id="user" autocomplete="username" /><label for="pass"
+          >Contraseña</label
+        ><input
+          id="pass"
+          type="password"
+          autocomplete="current-password"
+        /><button id="enter">Entrar</button>
+        <p>
+          <small
+            >Accesos de demostración: profesor / 1234 · alumno / 4321</small
+          >
+        </p>
+      </section>
+      <section id="app" class="hidden">
+        <p id="identity"></p>
+        <div id="teacher" class="hidden">
+          <h2>Panel del profesor</h2>
+          <p>
+            Compartí esta dirección con quienes estén conectados a esta red:
+          </p>
+          <label for="lanAddress">Red de la computadora</label
+          ><select id="lanAddress" aria-label="Red de la computadora"></select>
+          <p><code id="link">Buscando dirección de red…</code></p>
+          <button id="copy" disabled>Copiar enlace</button><br /><img
+            alt="Código QR de acceso"
+            width="180"
+            height="180"
+            id="qr"
+          />
+          <p>
+            <small
+              >Conectá el celular a la misma red Wi-Fi y elegí la dirección de
+              esa red. Si usás HTTPS, el certificado debe ser válido para la
+              dirección seleccionada. Para transmitir desde el celular, el
+              navegador necesita HTTPS confiable.</small
+            >
+          </p>
+          <label for="publicUrl"
+            >Dirección pública Netlify (cuando esté publicada)</label
+          ><input
+            id="publicUrl"
+            placeholder="https://tu-app.netlify.app"
+          /><label for="room">Código de sala para internet</label
+          ><input id="room" maxlength="64" /><button id="copyPublic">
+            Copiar enlace público
+          </button>
+          <p id="onlineStatus">Internet: inactivo</p>
+          <button id="start">🎙️ Iniciar transmisión</button
+          ><button id="stop" disabled>■ Finalizar y guardar</button>
+          <h3>Grabaciones</h3>
+          <button id="refresh">Actualizar</button>
+          <ul id="recordings"></ul>
+          <h3>Últimos eventos</h3>
+          <button id="refreshLogs">Actualizar registros</button>
+          <ul id="logs"></ul>
+        </div>
+        <div id="student" class="hidden">
+          <h2>Escuchar en vivo</h2>
+          <button id="listen">🔊 Escuchar</button
+          ><audio id="audio" controls autoplay playsinline></audio>
+        </div>
+        <p class="status" id="status">Esperando</p>
+      </section>
+    </main>
+    <script src="/peerjs.min.js"></script>
+    <script src="/online.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
